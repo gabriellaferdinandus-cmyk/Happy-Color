@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎨 HAPPY COLOR · Cocokkan Warna & Gambar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #fbe9e7, #f8d5c0);
+            font-family: 'Quicksand', 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .happy-container {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(255, 248, 235, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 80px 80px 50px 50px;
+            padding: 30px 30px 40px;
+            box-shadow: 0 25px 40px rgba(255, 163, 117, 0.3), 0 0 0 6px #ffe9d4, 0 0 0 12px #ffe3cc;
+            border: 2px solid white;
+        }
+
+        /* HEADER Ceria */
+        .happy-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffb79e;
+            background: linear-gradient(145deg, #ffaa8a, #ff947a);
+            padding: 15px 30px;
+            border-radius: 120px;
+            color: white;
+            text-shadow: 2px 2px 0 #b14733;
+            box-shadow: 0 10px 0 #913e2e, 0 10px 25px #c25d4a;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .title span {
+            font-size: 3rem;
+            filter: drop-shadow(3px 8px 2px #612c1e);
+        }
+
+        .title h1 {
+            font-size: 2.3rem;
+            font-weight: 900;
+            letter-spacing: 5px;
+            color: #fffbe3;
+        }
+
+        .score-area {
+            background: #55382a;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffdbb5;
+            box-shadow: inset 0 3px 0 #271a14, inset 0 -3px 0 #aa7a64, 0 7px 0 #3b241d;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* instruksi kecil */
+        .instructions {
+            background: #fff4e2;
+            border-radius: 60px;
+            padding: 15px 25px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: #59473c;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: 3px dashed #ffa06f;
+            box-shadow: 0 8px 0 #ca7a5b;
+        }
+
+        .color-badge {
+            background: #ffc5a1;
+            border-radius: 40px;
+            padding: 10px 30px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #471e12;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* GAME UTAMA: dua kolom: gambar dan palet */
+        .game-play-area {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        /* bagian gambar (kiri) */
+        .picture-section {
+            background: #ffead4;
+            border-radius: 70px;
+            padding: 25px 20px;
+            box-shadow: inset 0 0 0 6px white, inset 0 0 0 12px #ffe1c6, 0 15px 0 #b87a62;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .picture-label {
+            font-size: 1.5rem;
+            background: #ca7a5b;
+            color: white;
+            padding: 8px 28px;
+            border-radius: 60px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            box-shadow: 0 5px 0 #6f3e2c;
+            letter-spacing: 2px;
+        }
+
+        .canvas-image {
+            background: #ffe0b9;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 0 0 8px #ffdbb5, inset 0 0 0 15px #ffc69e, 0 15px 0 #a15e45;
+            border: 3px solid white;
+            transition: 0.2s;
+        }
+
+        .canvas-image span {
+            font-size: 9rem;
+            line-height: 1;
+            filter: drop-shadow(8px 12px 5px rgba(94, 52, 31, 0.4));
+            transform: scale(1);
+            transition: transform 0.2s ease;
+        }
+
+        .image-name {
+            margin-top: 20px;
+            background: #c28b6e;
+            padding: 10px 30px;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.4rem;
+            font-weight: 600;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.2), 0 7px 0 #6b4433;
+            border: 2px solid #ffeac1;
+        }
+
+        /* bagian PALET WARNA (kanan) */
+        .palette-section {
+            background: #ffe7d9;
+            border-radius: 70px;
+            padding: 25px 20px;
+            box-shadow: inset 0 0 0 6px white, inset 0 0 0 12px #fecdb0, 0 15px 0 #b87a62;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .palette-title {
+            font-size: 1.6rem;
+            background: #ad6c54;
+            color: #ffefc0;
+            padding: 8px 20px;
+            border-radius: 60px;
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 700;
+            box-shadow: 0 5px 0 #593a2c;
+        }
+
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            flex: 1;
+        }
+
+        .color-card {
+            background: #fcedda;
+            border-radius: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            aspect-ratio: 1 / 0.9;
+            cursor: pointer;
+            box-shadow: 0 12px 0 #9c7a68, 0 10px 25px #5f4033;
+            border: 4px solid #fffef7;
+            transition: 0.1s ease;
+            padding: 15px;
+        }
+
+        .color-card:hover {
+            transform: scale(0.98);
+            box-shadow: 0 6px 0 #9c7a68, 0 12px 25px #5f4033;
+        }
+
+        .color-swatch {
+            width: 80%;
+            height: 50%;
+            border-radius: 30px;
+            border: 5px solid white;
+            box-shadow: 0 5px 0 #5e4b40, inset 0 0 15px rgba(255,255,255,0.6);
+            margin-bottom: 12px;
+        }
+
+        .color-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            background: #faf1e9;
+            padding: 7px 16px;
+            border-radius: 50px;
+            color: #412f28;
+            border: 2px solid #fff0d4;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.1);
+        }
+
+        .color-card.matched {
+            opacity: 0.5;
+            filter: grayscale(0.7);
+            box-shadow: 0 6px 0 #586b6b;
+            border-color: #b0e0c5;
+            cursor: default;
+            pointer-events: none;
+            transform: scale(0.95);
+        }
+
+        .feedback-area {
+            margin-top: 30px;
+            background: #ffc89c;
+            border-radius: 100px;
+            padding: 20px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 4px solid #fff9ec;
+            box-shadow: 0 10px 0 #a8674a, inset 0 0 10px #ffead2;
+        }
+
+        .message-happy {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #2e3b2c;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-reset {
+            background: #fefbcb;
+            border: none;
+            border-radius: 60px;
+            padding: 14px 40px;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #7b5d4a;
+            border-bottom: 10px solid #c2a179;
+            cursor: pointer;
+            transition: 0.08s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px #8f6b56;
+        }
+
+        .btn-reset:active {
+            transform: translateY(6px);
+            border-bottom-width: 4px;
+        }
+
+        .happy-footer {
+            margin-top: 25px;
+            text-align: center;
+            color: #7a4d3a;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 750px) {
+            .game-play-area {
+                grid-template-columns: 1fr;
+            }
+            .title h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="happy-container">
+        <!-- HEADER GEMBIRA -->
+        <div class="happy-header">
+            <div class="title">
+                <span>🎨🌈</span>
+                <h1>HAPPY COLOR</h1>
+            </div>
+            <div class="score-area">
+                <span>😍</span>
+                <span id="matchScore">0/6</span>
+            </div>
+        </div>
+
+        <!-- Petunjuk ceria -->
+        <div class="instructions">
+            <div class="color-badge">
+                <span>🖌️</span> Cocokkan Warna!
+            </div>
+            <span>✨ Gambar di kiri, pilih warna yang tepat di palet ✨</span>
+        </div>
+
+        <!-- GAME UTAMA: GRID GAMBAR & PALET -->
+        <div class="game-play-area">
+            <!-- BAGIAN GAMBAR (kiri) -->
+            <div class="picture-section">
+                <div class="picture-label">
+                    <span>🖼️ GAMBAR HAPPY</span>
+                </div>
+                <div class="canvas-image" id="currentImageDisplay">
+                    <span id="imageEmoji">🐼</span>
+                </div>
+                <div class="image-name" id="imageTitle">
+                    PANDA
+                </div>
+            </div>
+
+            <!-- BAGIAN PALET WARNA (kanan) -->
+            <div class="palette-section">
+                <div class="palette-title">
+                    🎨 PALET WARNA
+                </div>
+                <div class="color-grid" id="colorPaletteGrid">
+                    <!-- warna-warna akan diisi lewat JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- AREA FEEDBACK & RESET -->
+        <div class="feedback-area">
+            <div class="message-happy" id="happyMessage">
+                <span>🥰</span> Ayo cocokkan gambar dengan warna!
+            </div>
+            <button class="btn-reset" id="resetGameBtn">
+                <span>🌀</span> MULAI LAGI
+            </button>
+        </div>
+        <div class="happy-footer">
+            ⭐ cocokkan semua gambar dan warnai duniamu! ⭐
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            "use strict";
+
+            // ---------------------------------------------------------
+            // DATABASE "HAPPY COLOR" : Gambar + Warna Karakteristik
+            // Setiap objek berisi emoji, nama, dan warna yang cocok.
+            // Kita akan mencocokkan GAMBAR dengan warna YANG TEPAT!
+            // ---------------------------------------------------------
+            const HAPPY_IMAGES = [
+                { 
+                    emoji: '🐼', 
+                    name: 'PANDA', 
+                    correctColor: 'Hitam & Putih',
+                    colorCode: 'linear-gradient(145deg, #3a3a3a 40%, #f0f0f0 60%)', 
+                    colorLabel: '🖤🤍',
+                    desc: 'Hitam & Putih'
+                },
+                { 
+                    emoji: '🐸', 
+                    name: 'KATAK', 
+                    correctColor: 'Hijau',
+                    colorCode: 'linear-gradient(145deg, #8bc34a, #2e7d32)', 
+                    colorLabel: '💚 Hijau',
+                    desc: 'Hijau segar'
+                },
+                { 
+                    emoji: '🐬', 
+                    name: 'LUMBA-LUMBA', 
+                    correctColor: 'Biru',
+                    colorCode: 'linear-gradient(145deg, #4aa3ff, #005f99)', 
+                    colorLabel: '💙 Biru',
+                    desc: 'Biru laut'
+                },
+                { 
+                    emoji: '🦩', 
+                    name: 'FLAMINGO', 
+                    correctColor: 'Merah Muda',
+                    colorCode: 'linear-gradient(145deg, #ffa6c9, #f06292)', 
+                    colorLabel: '💖 Pink',
+                    desc: 'Merah muda'
+                },
+                { 
+                    emoji: '🐝', 
+                    name: 'LEBAH', 
+                    correctColor: 'Kuning',
+                    colorCode: 'linear-gradient(145deg, #ffd966, #d4a017)', 
+                    colorLabel: '💛 Kuning',
+                    desc: 'Kuning madu'
+                },
+                { 
+                    emoji: '🐙', 
+                    name: 'GURITA', 
+                    correctColor: 'Oranye',
+                    colorCode: 'linear-gradient(145deg, #ffb347, #e67e22)', 
+                    colorLabel: '🧡 Oranye',
+                    desc: 'Oranye ceria'
+                }
+            ];
+
+            // PALET WARNA TERSEDIA (6 pilihan warna + 2 pengecoh / variasi)
+            const COLOR_PALETTE = [
+                { label: '🖤🤍 Hitam & Putih', code: 'linear-gradient(145deg, #3a3a3a 40%, #f0f0f0 60%)', name: 'Hitam & Putih' },
+                { label: '💚 Hijau', code: 'linear-gradient(145deg, #8bc34a, #2e7d32)', name: 'Hijau' },
+                { label: '💙 Biru', code: 'linear-gradient(145deg, #4aa3ff, #005f99)', name: 'Biru' },
+                { label: '💖 Pink', code: 'linear-gradient(145deg, #ffa6c9, #f06292)', name: 'Merah Muda' },
+                { label: '💛 Kuning', code: 'linear-gradient(145deg, #ffd966, #d4a017)', name: 'Kuning' },
+                { label: '🧡 Oranye', code: 'linear-gradient(145deg, #ffb347, #e67e22)', name: 'Oranye' },
+                { label: '❤️ Merah', code: 'linear-gradient(145deg, #e63946, #b71c1c)', name: 'Merah' },
+                { label: '💜 Ungu', code: 'linear-gradient(145deg, #c084fc, #6a1b9a)', name: 'Ungu' }
+            ];
+
+            // State game
+            let currentImageIndex = 0;          // gambar yang sedang ditampilkan
+            let matchedImages = new Array(HAPPY_IMAGES.length).fill(false);   // status cocok
+            let totalMatched = 0;
+            let gameCompleted = false;
+
+            // Elemen DOM
+            const imageEmojiEl = document.getElementById('imageEmoji');
+            const imageTitleEl = document.getElementById('imageTitle');
+            const colorGridEl = document.getElementById('colorPaletteGrid');
+            const matchScoreEl = document.getElementById('matchScore');
+            const happyMessageEl = document.getElementById('happyMessage');
+            const resetBtn = document.getElementById('resetGameBtn');
+
+            // Helper acak palet tapi tetap konsisten? kita akan menampilkan semua 8 warna, namun yang cocok sesuai gambar
+            // Tapi kita ingin game bahagia, kita tampilkan 8 warna, dan pemain memilih warna yang tepat untuk gambar.
+
+            // Render palet warna (semua warna dari COLOR_PALETTE)
+            function renderPalette() {
+                colorGridEl.innerHTML = '';
+                // kita acak urutan warna biar seru
+                const shuffled = [...COLOR_PALETTE].sort(() => Math.random() - 0.5);
+                shuffled.forEach((color, idx) => {
+                    const colorCard = document.createElement('div');
+                    colorCard.className = 'color-card';
+                    colorCard.setAttribute('data-color-name', color.name);
+                    
+                    // swatch warna
+                    const swatch = document.createElement('div');
+                    swatch.className = 'color-swatch';
+                    swatch.style.background = color.code;
+                    
+                    const colorNameEl = document.createElement('div');
+                    colorNameEl.className = 'color-name';
+                    colorNameEl.innerText = color.label;
+                    
+                    colorCard.appendChild(swatch);
+                    colorCard.appendChild(colorNameEl);
+                    
+                    // event click untuk mencocokkan
+                    colorCard.addEventListener('click', function(e) {
+                        handleColorPick(color.name, colorCard);
+                    });
+
+                    // jika game selesai semua, disable klik?
+                    if (gameCompleted) {
+                        colorCard.style.pointerEvents = 'none';
+                    }
+
+                    colorGridEl.appendChild(colorCard);
+                });
+            }
+
+            // Memuat gambar berdasarkan index (currentImageIndex)
+            function loadCurrentImage() {
+                if (currentImageIndex < HAPPY_IMAGES.length) {
+                    const imgData = HAPPY_IMAGES[currentImageIndex];
+                    imageEmojiEl.innerText = imgData.emoji;
+                    imageTitleEl.innerText = `${imgData.name} · ${imgData.desc}`;
+                } else {
+                    // semua sudah cocok? akan dihandle tersendiri
+                }
+                updateMessage();
+            }
+
+            // Menangkap klik warna
+            function handleColorPick(selectedColorName, colorCardElement) {
+                // cek apakah game sudah selesai atau gambar sudah di-match sebelumnya
+                if (gameCompleted) {
+                    happyMessageEl.innerHTML = '<span>🏆🏆</span> SELAMAT! SEMUA GAMBAR HAPPY! 🏆🏆';
+                    return;
+                }
+                
+                // cek apakah gambar saat ini sudah pernah dicocokkan?
+                if (matchedImages[currentImageIndex] === true) {
+                    happyMessageEl.innerHTML = '<span>✅</span> Gambar ini sudah cocok! Lanjut ke gambar lain? (reset atau tunggu)';
+                    return;
+                }
+
+                const currentImage = HAPPY_IMAGES[currentImageIndex];
+                const isMatch = (selectedColorName === currentImage.correctColor);
+
+                // efek visual pada kartu warna yang diklik
+                colorCardElement.style.transform = 'scale(0.9)';
+                setTimeout(() => { colorCardElement.style.transform = ''; }, 150);
+
+                if (isMatch) {
+                    // BENAR! Tandai gambar ini sebagai sudah cocok.
+                    matchedImages[currentImageIndex] = true;
+                    totalMatched++;
+                    matchScoreEl.innerText = `${totalMatched}/${HAPPY_IMAGES.length}`;
+                    
+                    // feedback senang
+                    happyMessageEl.innerHTML = `<span>🎉🌈</span> YEY! Warna ${currentImage.correctColor} cocok dengan ${currentImage.name}!`;
+                    
+                    // NONAKTIFKAN colorCard untuk sementara? biar tidak diklik lagi? 
+                    // tapi lebih baik kita tandai bahwa gambar sudah cocok, dan lanjut ke gambar berikutnya otomatis?
+                    
+                    // cek apakah semua sudah cocok?
+                    if (totalMatched === HAPPY_IMAGES.length) {
+                        gameCompleted = true;
+                        imageEmojiEl.innerText = '🏆🎨';
+                        imageTitleEl.innerText = 'SEMUA GAMBAR BERWARNA!';
+                        happyMessageEl.innerHTML = '<span>🏆🏆🏆</span> HAPPY COLOR! KAMU HEBAT! 🏆🏆🏆';
+                        matchScoreEl.innerText = `${totalMatched}/${HAPPY_IMAGES.length}`;
+                        // disable semua warna
+                        document.querySelectorAll('.color-card').forEach(card => {
+                            card.style.pointerEvents = 'none';
+                            card.style.opacity = '0.8';
+                        });
+                        return;
+                    }
+
+                    // Pindah ke gambar berikutnya yang BELUM cocok
+                    // cari index selanjutnya yang masih false
+                    let nextIndex = (currentImageIndex + 1) % HAPPY_IMAGES.length;
+                    // loop sampai ketemu yang belum cocok
+                    let attempts = 0;
+                    while (matchedImages[nextIndex] === true && attempts < HAPPY_IMAGES.length) {
+                        nextIndex = (nextIndex + 1) % HAPPY_IMAGES.length;
+                        attempts++;
+                    }
+                    currentImageIndex = nextIndex;
+                    loadCurrentImage();
+
+                    // refresh palet? biar tetap, tapi kita ingin menonaktifkan warna? 
+                    // TIDAK, tetap semua warna aktif karena masih bisa pilih untuk gambar lain.
+                    // Namun kita mungkin ingin menandai warna yang sudah terpakai? Untuk kemudahan tidak perlu.
+                    // Karena konsepnya happy & santai.
+
+                    // tapi kita kasih efek kartu gambar bergoyang
+                    const imgCanvas = document.querySelector('.canvas-image');
+                    imgCanvas.style.transform = 'scale(1.03)';
+                    setTimeout(() => imgCanvas.style.transform = '', 200);
+
+                } else {
+                    // SALAH -> beri semangat
+                    happyMessageEl.innerHTML = `<span>😅</span> Aduh, warna ${selectedColorName} bukan untuk ${currentImage.name}. Coba lagi!`;
+                    
+                    // efek goyang dikit
+                    colorCardElement.style.border = '4px solid #ffb3b3';
+                    setTimeout(() => colorCardElement.style.border = '4px solid #fffef7', 300);
+                }
+            }
+
+            // Update pesan standar
+            function updateMessage() {
+                if (!gameCompleted) {
+                    if (currentImageIndex < HAPPY_IMAGES.length) {
+                        const img = HAPPY_IMAGES[currentImageIndex];
+                        happyMessageEl.innerHTML = `<span>🎨</span> Pilih warna yang cocok untuk ${img.name}!`;
+                    }
+                }
+            }
+
+            // Reset game ke awal
+            function resetGame() {
+                // reset state
+                currentImageIndex = 0;
+                matchedImages = new Array(HAPPY_IMAGES.length).fill(false);
+                totalMatched = 0;
+                gameCompleted = false;
+                matchScoreEl.innerText = `0/${HAPPY_IMAGES.length}`;
+                
+                // muat gambar pertama
+                loadCurrentImage();
+                
+                // render ulang palet (dengan acak baru)
+                renderPalette();
+                
+                // enable semua kartu warna (jika sebelumnya disable)
+                
+                // pesan selamat datang
+                happyMessageEl.innerHTML = '<span>🥰</span> Ayo cocokkan gambar dengan warna!';
+                
+                // efek
+            }
+
+            // inisialisasi
+            function initGame() {
+                resetGame();
+                
+                // reset button
+                resetBtn.addEventListener('click', function() {
+                    resetGame();
+                });
+            }
+
+            initGame();
+        })();
+    </script>
+</body>
+</html>
